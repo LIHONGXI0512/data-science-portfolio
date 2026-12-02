@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Macao Tourism and Gaming · Hongxi Li</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><nav aria-label="Main navigation"><a class="signature" href="./">Hongxi Li</a><a href="./#coursework">Coursework</a></nav></header>
+  <main class="detail">
+    <h1>Macao Tourism &amp; Gaming</h1>
+    <p class="lead">Annual evidence from the public edition of the CISC7204 team project, 2018–2024.</p>
+    <div class="chart-pair">
+      <figure><img class="chart" src="recovery.png" width="1218" height="478" alt="Arrivals and gaming revenue fell in 2020 and recovered through 2024.">
+        <figcaption>Each series uses its own 2019 annual value as the baseline.</figcaption></figure>
+      <figure><img class="chart" src="gaming-share.png" width="1015" height="507" alt="Gaming made up 38.4% of all-industry gross value added in 2023 and 43.3% in 2024.">
+        <figcaption>Gaming gross value added divided by all-industry gross value added.</figcaption></figure>
+    </div>
+    <section class="reading">
+      <h2>What the data show</h2>
+      <p>In 2024, Macao recorded 34.93 million visitor arrivals and MOP 226.78 billion in gross gaming revenue. These were 88.6% and 77.5% of 2019 levels, respectively. Gaming represented 43.3% of gross value added at current prices in 2024, compared with 38.4% in 2023.</p>
+      <p>Annual totals hide seasonality and changes in visitor composition. They describe recovery and cannot establish how much visitors spent on gaming or a causal relationship.</p>
+    </section>
+    <section>
+      <h2>Explore the annual figures</h2>
+      <label for="period">Period</label>
+      <select id="period">
+        <option value="all">All years (2018–2024)</option>
+        <option value="pre">Before the pandemic (2018–2019)</option>
+        <option value="pandemic">Pandemic (2020–2022)</option>
+        <option value="recovery">Recovery (2023–2024)</option>
+      </select>
+      <p id="row-count" role="status">Showing 7 years.</p>
+      <div class="table-wrap"><table aria-label="Annual Macao tourism and gaming statistics">
+        <thead><tr><th scope="col">Year</th><th scope="col">Visitor arrivals</th><th scope="col">Gross gaming revenue (MOP million)</th></tr></thead>
+        <tbody>
+          <tr data-period="pre"><th scope="row">2018</th><td>35,803,663</td><td>302,846</td></tr>
+          <tr data-period="pre"><th scope="row">2019</th><td>39,406,181</td><td>292,455</td></tr>
+          <tr data-period="pandemic"><th scope="row">2020</th><td>5,896,848</td><td>60,441</td></tr>
+          <tr data-period="pandemic"><th scope="row">2021</th><td>7,705,943</td><td>86,863</td></tr>
+          <tr data-period="pandemic"><th scope="row">2022</th><td>5,700,339</td><td>42,198</td></tr>
+          <tr data-period="recovery"><th scope="row">2023</th><td>28,213,003</td><td>183,059</td></tr>
+          <tr data-period="recovery"><th scope="row">2024</th><td>34,928,650</td><td>226,782</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+    <section class="reading">
+      <h2>Project and sources</h2>
+      <p>My work on the completed team project covered the visualization, dashboard structure and explanation of results. See the <a href="https://github.com/LIHONGXI0512/data-science-project">public project repository</a> for Python code, source tables and instructions to regenerate both figures.</p>
+      <p><a href="https://huggingface.co/CISC7204/dashboard_visualization">Original team visualization archive (course access)</a></p>
+    </section>
+  </main>
+  <footer><a href="./">Back to portfolio</a></footer>
+  <script>
+    const period = document.querySelector('#period');
+    const rows = [...document.querySelectorAll('tbody tr')];
+    const status = document.querySelector('#row-count');
+    period.addEventListener('change', () => {
+      for (const row of rows) {
+        row.hidden = period.value !== 'all' && row.dataset.period !== period.value;
+      }
+      status.textContent = 'Showing ' + rows.filter(row => !row.hidden).length + ' years.';
+    });
+  </script>
+</body>
+</html>
