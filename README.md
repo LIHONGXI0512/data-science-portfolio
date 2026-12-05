@@ -12,6 +12,6 @@ The public semester-project edition draws on attributed government aggregates. I
 
 ## Review and revision
 
-An AI-assisted review pointed out that the homepage asked about both recovery and the size of the gaming sector but summarized only the recovery figures. The homepage now answers the second question with the 2024 figure: gaming accounted for 43.3% of Macao’s total gross value added. See the [homepage revision history](https://github.com/LIHONGXI0512/data-science-portfolio/commits/main/index.html) and the [project’s data and methods](https://github.com/LIHONGXI0512/data-science-project#data-sources-and-use).
+My classmate ZHENG ZIYAO noticed that the homepage asked about gaming’s contribution to Macao’s economy but only summarized how tourism and gaming recovered. I added the missing result to the homepage. In 2024, gaming accounted for 43.3% of Macao’s total gross value added. See the [homepage change](https://github.com/LIHONGXI0512/data-science-portfolio/commit/1fc7bf8592c29088ca604807c112c33f16fcd64e#diff-0eb547304658805aad788d320f10bf1f292797b5e6d745a3bf617584da017051) and the [project’s data and methods](https://github.com/LIHONGXI0512/data-science-project#data-sources-and-use).
 
 Serve the repository locally with `python3 -m http.server 8000`. Open `http://localhost:8000/` to preview the same static files used by GitHub Pages. The optional `foundations.py` examples run after installing the packages in `requirements.txt`.
